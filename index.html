@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f2">
-  <title>Олдлоо — Octolearn London School</title>
+  <title>Салан Баавгай — Олдож, гээсэн зүйлс</title>
   <style>
     :root {
       color-scheme: light;
@@ -410,13 +410,125 @@
       .stat span:last-child { font-size: 9px; }
       .items { padding-right: 10px; padding-left: 10px; }
     }
+    .brand { gap: 13px; }
+    .brand-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(226, 242, 206, .38);
+      border-radius: 17px 17px 17px 6px;
+      background: linear-gradient(145deg, #d9e995, #b9d47e);
+      box-shadow: 0 7px 17px rgba(24, 63, 55, .16);
+    }
+    .brand-mark svg { width: 40px; height: 40px; }
+    .brand-name { color: var(--ink); font-size: 19px; font-weight: 850; letter-spacing: -.6px; }
+    .brand small { margin-top: 3px; font-size: 9px; letter-spacing: .75px; }
+    .photo-field { display: grid; gap: 7px; color: #40514a; font-size: 12px; font-weight: 750; }
+    .photo-dropzone {
+      position: relative;
+      display: flex;
+      min-height: 84px;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px dashed #9bb9a5;
+      border-radius: 12px;
+      background: #f7faf5;
+      color: var(--green-dark);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .photo-dropzone:hover { border-color: var(--green); background: #eef6ee; }
+    .photo-dropzone:focus-within { outline: 3px solid rgba(108, 151, 124, .4); outline-offset: 2px; }
+    .photo-drop-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: #e5f1e9;
+    }
+    .photo-drop-icon svg { width: 22px; height: 22px; }
+    .photo-drop-copy { display: grid; gap: 3px; }
+    .photo-drop-copy strong { font-size: 12px; }
+    .photo-drop-copy small { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .photo-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+    .photo-preview-wrap {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 11px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .photo-preview-wrap[hidden] { display: none; }
+    .photo-preview {
+      display: block;
+      width: 76px;
+      height: 64px;
+      margin: 0;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--canvas);
+    }
+    .photo-file-name { min-width: 0; overflow: hidden; color: #40514a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .photo-remove { padding: 7px 8px; color: #a64e37; font-size: 11px; }
+    .item-art {
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 55%, #fff 0%, #e8f1e9 72%);
+    }
+    .item-art img { object-fit: cover; }
+    .item-art.no-photo { background: linear-gradient(145deg, #eef4ed, #e1ece4); }
+    .photo-placeholder {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      color: #668075;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .25px;
+    }
+    .photo-placeholder svg { width: 31px; height: 31px; opacity: .78; }
+    .modal-art { overflow: hidden; }
+    .modal-art img { width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 720px) {
+      .brand-mark { width: 40px; height: 40px; }
+      .brand-mark svg { width: 35px; height: 35px; }
+      .brand-name { font-size: 17px; }
+      .brand small { max-width: 190px; font-size: 8px; }
+    }
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <div class="brand"><div class="brand-mark">О</div><div>Олдлоо<small>СУРГУУЛИЙН ЭД ЗҮЙЛСИЙН БУЛАН</small></div></div>
-      <div class="header-right"><span class="school-tag">Octolearn London School-ийн сурагч, ажилтнуудад</span><button class="avatar" id="accountButton" aria-label="Нэвтрэх">А</button></div>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 19 8.5 10.8c-.3-1.8 1.8-3 3.3-1.9l7 5.3M38 19l1.5-8.2c.3-1.8-1.8-3-3.3-1.9l-7 5.3" stroke="#28493B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 11.5c-10 0-17 7.3-17 17.1C7 38 14.2 44 24 44s17-6 17-15.4c0-9.8-7-17.1-17-17.1Z" fill="#F8F3DE" stroke="#28493B" stroke-width="2.5"/>
+            <path d="M15.5 27c0-1.5 1-2.5 2.2-2.5s2.1 1 2.1 2.5-1 2.4-2.1 2.4-2.2-.9-2.2-2.4ZM28.2 27c0-1.5.9-2.5 2.1-2.5s2.2 1 2.2 2.5-.9 2.4-2.2 2.4-2.1-.9-2.1-2.4Z" fill="#28493B"/>
+            <path d="M19.2 34.1c1.2-2.1 2.8-3.1 4.8-3.1s3.6 1 4.8 3.1c-1.3 2-2.9 3-4.8 3s-3.5-1-4.8-3Z" fill="#C77B62"/>
+            <path d="M22.2 32.8h3.6" stroke="#28493B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><span class="brand-name">Салан Баавгай</span><small>ОЛДСОН, ГЭЭСЭН ЗҮЙЛСИЙН БУЛАН</small></div>
+      </div>
+      <div class="header-right"><span class="school-tag">Сургуулийн хамт олонд</span><button class="avatar" id="accountButton" aria-label="Нэвтрэх">А</button></div>
     </header>
     <main>
       <section class="welcome">
@@ -442,12 +554,12 @@
   <div id="overlay"></div>
   <script>
     const starterItems = [
-      { id: 1, title: "Хар өнгийн усны сав", type: "found", category: "Бусад", place: "Номын сан", date: "Өнөөдөр", icon: "🧴", description: "2-р давхрын уншлагын танхимаас олдсон. Нэрийн наалтгүй." },
-      { id: 2, title: "Цэнхэр үүргэвч", type: "lost", category: "Хувцас, хэрэглэл", place: "Спорт заал", date: "Өчигдөр", icon: "🎒", description: "Дотор нь математикийн дэвтэртэй. Эзэн нь мэдээллээр холбогдоно уу." },
-      { id: 3, title: "Түлхүүрний оосор", type: "found", category: "Бусад", place: "Үүдний хэсэг", date: "12 сарын 2", icon: "🔑", description: "Ногоон оосортой 2 түлхүүр. Жижүүр багшид хүлээлгэн өгсөн." },
-      { id: 4, title: "Цагаан чихэвчний хайрцаг", type: "lost", category: "Цахилгаан хэрэгсэл", place: "Кафетери", date: "12 сарын 1", icon: "🎧", description: "Өдрийн хоолны үеэр ширээн дээр мартсан байж магадгүй." },
-      { id: 5, title: "Шар ороолт", type: "found", category: "Хувцас, хэрэглэл", place: "А байр, 1-р давхар", date: "11 сарын 30", icon: "🧣", description: "Хувцасны өлгүүрийн дэргэд эвхээстэй байсан." },
-      { id: 6, title: "Тооцоолуур", type: "found", category: "Хичээлийн хэрэгсэл", place: "302-р анги", date: "11 сарын 29", icon: "🧮", description: "Саарал өнгийн тооцоолуур. Анги удирдсан багшид үлдээсэн." }
+      { id: 1, title: "Хар өнгийн усны сав", type: "found", category: "Бусад", place: "Номын сан", date: "Өнөөдөр", description: "2-р давхрын уншлагын танхимаас олдсон. Нэрийн наалтгүй." },
+      { id: 2, title: "Цэнхэр үүргэвч", type: "lost", category: "Хувцас, хэрэглэл", place: "Спорт заал", date: "Өчигдөр", description: "Дотор нь математикийн дэвтэртэй. Эзэн нь мэдээллээр холбогдоно уу." },
+      { id: 3, title: "Түлхүүрний оосор", type: "found", category: "Бусад", place: "Үүдний хэсэг", date: "12 сарын 2", description: "Ногоон оосортой 2 түлхүүр. Жижүүр багшид хүлээлгэн өгсөн." },
+      { id: 4, title: "Цагаан чихэвчний хайрцаг", type: "lost", category: "Цахилгаан хэрэгсэл", place: "Кафетери", date: "12 сарын 1", description: "Өдрийн хоолны үеэр ширээн дээр мартсан байж магадгүй." },
+      { id: 5, title: "Шар ороолт", type: "found", category: "Хувцас, хэрэглэл", place: "А байр, 1-р давхар", date: "11 сарын 30", description: "Хувцасны өлгүүрийн дэргэд эвхээстэй байсан." },
+      { id: 6, title: "Тооцоолуур", type: "found", category: "Хичээлийн хэрэгсэл", place: "302-р анги", date: "11 сарын 29", description: "Саарал өнгийн тооцоолуур. Анги удирдсан багшид үлдээсэн." }
     ];
     const storageKey = "olldloo-items-v1";
     let items = loadItems();
@@ -475,7 +587,7 @@
       });
       list.innerHTML = filtered.length ? filtered.map(item => `
         <article class="item" tabindex="0" role="button" data-id="${item.id}" aria-label="${escapeHtml(item.title)} дэлгэрэнгүй">
-          <div class="item-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span>${item.icon || "📦"}</span>`}<span class="badge ${item.type === "lost" ? "lost" : ""}">${item.type === "lost" ? "ХАЯСАН" : item.type === "returned" ? "ЭЗЭНДЭЭ ОЧСОН" : "ОЛДСОН"}</span></div>
+          <div class="item-art ${item.photo ? "" : "no-photo"}">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.6"/><path d="m5 17 5-4 3 2 2-2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Зураг хавсаргаагүй</span>`}<span class="badge ${item.type === "lost" ? "lost" : ""}">${item.type === "lost" ? "ХАЯСАН" : item.type === "returned" ? "ЭЗЭНДЭЭ ОЧСОН" : "ОЛДСОН"}</span></div>
           <div class="item-body"><h3>${escapeHtml(item.title)}</h3><div class="meta"><span>⌖ ${escapeHtml(item.place)}</span><span>${escapeHtml(item.date)}</span></div></div>
         </article>`).join("") : `<div class="empty"><b>Тохирох зар олдсонгүй</b>Хайлтын үг эсвэл ангиллаа өөрчлөөд үзээрэй.</div>`;
       document.getElementById("statAll").textContent = items.length;
@@ -500,26 +612,47 @@
           <label>Ангилал<select name="category"><option>Хичээлийн хэрэгсэл</option><option>Хувцас, хэрэглэл</option><option>Цахилгаан хэрэгсэл</option><option>Бусад</option></select></label>
           <label>Байршил<input name="place" required maxlength="50" placeholder="Жишээ нь: Номын сан"></label>
           <label>Тайлбар<textarea name="description" maxlength="240" placeholder="Өнгө, онцлог, олсон цаг зэрэг..."></textarea></label>
-          <label>Зураг хавсаргах <span class="photo-help">Бодит зургийн файл сонгоно уу (12 MB хүртэл).</span><input id="photoInput" name="photo" type="file" accept="image/*"><img class="photo-preview" id="photoPreview" alt="Сонгосон зургийн урьдчилж харах"></label>
+          <div class="photo-field">
+            <span>Бодит зураг <span class="photo-help">Заавал биш · 12 MB хүртэл</span></span>
+            <label class="photo-dropzone" for="photoInput">
+              <span class="photo-drop-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.2-1.5h5.6L16 6h1.5A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.3" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="photo-drop-copy"><strong>Зураг сонгох эсвэл камераар авах</strong><small>Зарын зургийг энд хавсаргана уу</small></span>
+              <input class="photo-input" id="photoInput" name="photo" type="file" accept="image/*" capture="environment">
+            </label>
+            <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
+              <img class="photo-preview" id="photoPreview" alt="Сонгосон зургийн урьдчилж харах">
+              <span class="photo-file-name" id="photoFileName"></span>
+              <button class="quiet photo-remove" id="removePhotoButton" type="button">Зураг хасах</button>
+            </div>
+          </div>
           <button class="primary" type="submit">Зарыг нийтлэх</button>
         </form>`);
       let selectedPhoto = "";
       const photoInput = document.getElementById("photoInput");
       const photoPreview = document.getElementById("photoPreview");
+      const photoPreviewWrap = document.getElementById("photoPreviewWrap");
+      const photoFileName = document.getElementById("photoFileName");
       photoInput.addEventListener("change", async () => {
         const file = photoInput.files[0];
         selectedPhoto = "";
         photoPreview.removeAttribute("src");
-        photoPreview.style.display = "none";
+        photoPreviewWrap.hidden = true;
         if (!file) return;
         try {
           selectedPhoto = await compressPhoto(file);
           photoPreview.src = selectedPhoto;
-          photoPreview.style.display = "block";
+          photoFileName.textContent = file.name;
+          photoPreviewWrap.hidden = false;
         } catch (error) {
           photoInput.value = "";
           showToast(error.message || "Зургийг уншиж чадсангүй.");
         }
+      });
+      document.getElementById("removePhotoButton").addEventListener("click", () => {
+        photoInput.value = "";
+        selectedPhoto = "";
+        photoPreview.removeAttribute("src");
+        photoPreviewWrap.hidden = true;
       });
       document.getElementById("reportForm").addEventListener("submit", event => {
         event.preventDefault();
@@ -527,12 +660,9 @@
         const title = String(form.get("title")).trim();
         const place = String(form.get("place")).trim();
         if (!title || !place) return;
-        items.unshift({ id: Date.now(), title, place, type: form.get("type"), category: form.get("category"), date: "Дөнгөж сая", icon: iconFor(form.get("category")), photo: selectedPhoto, description: String(form.get("description")).trim() || "Нэмэлт тайлбаргүй." });
+        items.unshift({ id: Date.now(), title, place, type: form.get("type"), category: form.get("category"), date: "Дөнгөж сая", photo: selectedPhoto, description: String(form.get("description")).trim() || "Нэмэлт тайлбаргүй." });
         saveItems(); render(); closeModal(); showToast("Таны зар нийтлэгдлээ.");
       });
-    }
-    function iconFor(category) {
-      return { "Хичээлийн хэрэгсэл": "📚", "Хувцас, хэрэглэл": "🧥", "Цахилгаан хэрэгсэл": "🎧", "Бусад": "📦" }[category] || "📦";
     }
     function compressPhoto(file) {
       return new Promise((resolve, reject) => {
@@ -549,7 +679,9 @@
               const canvas = document.createElement("canvas");
               canvas.width = Math.round(image.naturalWidth * scale);
               canvas.height = Math.round(image.naturalHeight * scale);
-              canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+              const context = canvas.getContext("2d");
+              if (!context) return reject(new Error("Зургийг боловсруулах боломжгүй байна."));
+              context.drawImage(image, 0, 0, canvas.width, canvas.height);
               resolve(canvas.toDataURL("image/jpeg", .78));
             } catch (error) { reject(new Error("Зургийг боловсруулахад алдаа гарлаа.")); }
           };
@@ -563,7 +695,7 @@
       if (!item) return;
       const kind = item.type === "lost" ? "Хаясан" : item.type === "returned" ? "Эзэндээ очсон" : "Олдсон";
       modal(`<div class="modal-top"><div><div class="eyebrow">${kind} зүйл</div><h2>${escapeHtml(item.title)}</h2></div><button class="close" data-close aria-label="Хаах">×</button></div>
-        <div class="modal-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" style="max-width:100%;max-height:100%;object-fit:contain">` : item.icon || "📦"}</div>
+        <div class="modal-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.6"/><path d="m5 17 5-4 3 2 2-2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Зураг хавсаргаагүй</span>`}</div>
         <div class="detail-row"><span>Байршил:</span> &nbsp;${escapeHtml(item.place)}</div><div class="detail-row"><span>Ангилал:</span> &nbsp;${escapeHtml(item.category)}</div><div class="detail-row"><span>Огноо:</span> &nbsp;${escapeHtml(item.date)}</div><div class="detail-row"><span>Тайлбар:</span> &nbsp;${escapeHtml(item.description)}</div>
         ${item.type !== "returned" ? `<button class="primary" id="claimButton" style="width:100%;margin-top:17px">${item.type === "lost" ? "Энэ зүйлийг харсан" : "Энэ миний зүйл"}</button>` : ""}`);
       const claimButton = document.getElementById("claimButton");
