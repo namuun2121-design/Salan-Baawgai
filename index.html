@@ -493,6 +493,21 @@
     }
     .item-art img { object-fit: cover; }
     .item-art.no-photo { background: linear-gradient(145deg, #eef4ed, #e1ece4); }
+    .expiry-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #edf5ec;
+      color: #426d53;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .return-policy {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
     .photo-placeholder {
       display: grid;
       justify-items: center;
@@ -562,15 +577,33 @@
       { id: 6, title: "Тооцоолуур", type: "found", category: "Хичээлийн хэрэгсэл", place: "302-р анги", date: "11 сарын 29", description: "Саарал өнгийн тооцоолуур. Анги удирдсан багшид үлдээсэн." }
     ];
     const storageKey = "olldloo-items-v1";
+    const returnedItemLifetime = 7 * 24 * 60 * 60 * 1000;
     let items = loadItems();
     let activeFilter = "all";
+    let expiryTimer;
     const list = document.getElementById("itemsList");
     const overlay = document.getElementById("overlay");
 
     function loadItems() {
       try {
         const saved = localStorage.getItem(storageKey);
-        return saved ? JSON.parse(saved) : starterItems;
+        if (!saved) return starterItems;
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return starterItems;
+        const now = Date.now();
+        const normalized = parsed.map(item => {
+          if (item.type === "returned" && !Number.isFinite(item.returnedAt)) {
+            return { ...item, returnedAt: now };
+          }
+          return item;
+        });
+        const activeItems = normalized.filter(item =>
+          item.type !== "returned" || now - item.returnedAt < returnedItemLifetime
+        );
+        if (activeItems.length !== normalized.length || normalized.some((item, index) => item !== parsed[index])) {
+          localStorage.setItem(storageKey, JSON.stringify(activeItems));
+        }
+        return activeItems;
       } catch (error) { return starterItems; }
     }
     function saveItems() {
@@ -588,11 +621,33 @@
       list.innerHTML = filtered.length ? filtered.map(item => `
         <article class="item" tabindex="0" role="button" data-id="${item.id}" aria-label="${escapeHtml(item.title)} дэлгэрэнгүй">
           <div class="item-art ${item.photo ? "" : "no-photo"}">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.6"/><path d="m5 17 5-4 3 2 2-2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Зураг хавсаргаагүй</span>`}<span class="badge ${item.type === "lost" ? "lost" : ""}">${item.type === "lost" ? "ХАЯСАН" : item.type === "returned" ? "ЭЗЭНДЭЭ ОЧСОН" : "ОЛДСОН"}</span></div>
-          <div class="item-body"><h3>${escapeHtml(item.title)}</h3><div class="meta"><span>⌖ ${escapeHtml(item.place)}</span><span>${escapeHtml(item.date)}</span></div></div>
+          <div class="item-body"><h3>${escapeHtml(item.title)}</h3><div class="meta"><span>⌖ ${escapeHtml(item.place)}</span><span>${escapeHtml(item.date)}</span></div>${item.type === "returned" ? `<div class="expiry-note">${daysUntilRemoval(item.returnedAt)} хоногийн дараа автоматаар устна</div>` : ""}</div>
         </article>`).join("") : `<div class="empty"><b>Тохирох зар олдсонгүй</b>Хайлтын үг эсвэл ангиллаа өөрчлөөд үзээрэй.</div>`;
       document.getElementById("statAll").textContent = items.length;
       document.getElementById("statFound").textContent = items.filter(item => item.type === "found").length;
       document.getElementById("statReturned").textContent = items.filter(item => item.type === "returned").length;
+    }
+    function daysUntilRemoval(returnedAt) {
+      return Math.max(1, Math.ceil((returnedAt + returnedItemLifetime - Date.now()) / (24 * 60 * 60 * 1000)));
+    }
+    function removeExpiredReturnedItems() {
+      const activeItems = items.filter(item =>
+        item.type !== "returned" || Date.now() - item.returnedAt < returnedItemLifetime
+      );
+      if (activeItems.length === items.length) return;
+      items = activeItems;
+      saveItems();
+      render();
+    }
+    function scheduleReturnedItemCleanup() {
+      clearTimeout(expiryTimer);
+      const returnedItems = items.filter(item => item.type === "returned" && Number.isFinite(item.returnedAt));
+      if (!returnedItems.length) return;
+      const nextExpiry = Math.min(...returnedItems.map(item => item.returnedAt + returnedItemLifetime));
+      expiryTimer = setTimeout(() => {
+        removeExpiredReturnedItems();
+        scheduleReturnedItemCleanup();
+      }, Math.max(0, nextExpiry - Date.now()));
     }
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
@@ -697,9 +752,32 @@
       modal(`<div class="modal-top"><div><div class="eyebrow">${kind} зүйл</div><h2>${escapeHtml(item.title)}</h2></div><button class="close" data-close aria-label="Хаах">×</button></div>
         <div class="modal-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.6"/><path d="m5 17 5-4 3 2 2-2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Зураг хавсаргаагүй</span>`}</div>
         <div class="detail-row"><span>Байршил:</span> &nbsp;${escapeHtml(item.place)}</div><div class="detail-row"><span>Ангилал:</span> &nbsp;${escapeHtml(item.category)}</div><div class="detail-row"><span>Огноо:</span> &nbsp;${escapeHtml(item.date)}</div><div class="detail-row"><span>Тайлбар:</span> &nbsp;${escapeHtml(item.description)}</div>
-        ${item.type !== "returned" ? `<button class="primary" id="claimButton" style="width:100%;margin-top:17px">${item.type === "lost" ? "Энэ зүйлийг харсан" : "Энэ миний зүйл"}</button>` : ""}`);
+        ${item.type === "returned"
+          ? `<p class="return-policy">Энэ зар ${daysUntilRemoval(item.returnedAt)} хоногийн дараа автоматаар устна.</p>`
+          : `<button class="primary" id="claimButton" style="width:100%;margin-top:17px">${item.type === "lost" ? "Энэ зүйлийг харсан" : "Энэ миний зүйл"}</button><button class="secondary" id="returnedButton" style="width:100%;margin-top:9px">Эд зүйлээ буцаан авсан</button><p class="return-policy">Эд зүйлээ олсон бол энэ товчийг дарна уу. Зар 7 хоногийн дараа автоматаар устна.</p>`}`);
       const claimButton = document.getElementById("claimButton");
       if (claimButton) claimButton.addEventListener("click", () => { closeModal(); openLogin("Тантай холбогдохын тулд нэвтэрнэ үү."); });
+      const returnedButton = document.getElementById("returnedButton");
+      if (returnedButton) returnedButton.addEventListener("click", () => confirmReturned(id));
+    }
+    function confirmReturned(id) {
+      const item = items.find(entry => String(entry.id) === String(id));
+      if (!item) return;
+      modal(`<div class="modal-top"><div><h2>Эд зүйлээ буцаан авсан уу?</h2><p>${escapeHtml(item.title)}</p></div><button class="close" data-close aria-label="Хаах">×</button></div>
+        <p class="return-policy">Баталгаажуулсны дараа зар “Эзэндээ очсон” төлөвт орж, 7 хоногийн дараа автоматаар устна.</p>
+        <button class="primary" id="confirmReturnedButton" style="width:100%;margin-top:17px">Тийм, эзэндээ буцсан</button>
+        <button class="secondary" id="cancelReturnedButton" style="width:100%;margin-top:9px">Буцах</button>`);
+      document.getElementById("confirmReturnedButton").addEventListener("click", () => {
+        item.type = "returned";
+        item.returnedAt = Date.now();
+        item.date = "Эзэндээ буцсан";
+        saveItems();
+        render();
+        scheduleReturnedItemCleanup();
+        closeModal();
+        showToast("Зар 7 хоногийн дараа автоматаар устна.");
+      });
+      document.getElementById("cancelReturnedButton").addEventListener("click", () => openDetails(id));
     }
     function openLogin(message = "Сургуулийн бүртгэлээр нэвтэрнэ үү.") {
       modal(`<div class="modal-top"><div><h2>Нэвтрэх</h2><p>${escapeHtml(message)}</p></div><button class="close" data-close aria-label="Хаах">×</button></div>
@@ -733,7 +811,7 @@
     list.addEventListener("click", event => { const card = event.target.closest(".item"); if (card) openDetails(card.dataset.id); });
     list.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { const card = event.target.closest(".item"); if (card) { event.preventDefault(); openDetails(card.dataset.id); } } });
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
-    updateAccount(); render();
+    updateAccount(); render(); scheduleReturnedItemCleanup();
   </script>
 </body>
 </html>
