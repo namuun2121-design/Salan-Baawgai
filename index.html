@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Олдлоо — Octolearn London School</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b29;
+      --muted: #71807a;
+      --line: #e4e9e3;
+      --paper: #fff;
+      --canvas: #f6f7f2;
+      --green: #2b705b;
+      --green-dark: #1d5946;
+      --mint: #e8f2eb;
+      --coral: #c85f45;
+      --yellow: #f2c76a;
+      --shadow: 0 16px 42px rgba(38, 57, 48, .08);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); min-height: 100vh; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1160px; margin: auto; padding: 0 32px 48px; }
+    header { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
+    .brand-mark { width: 35px; height: 35px; border-radius: 12px 12px 12px 4px; display: grid; place-items: center; color: white; background: var(--green); font-size: 18px; }
+    .brand small { display: block; margin-top: 1px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .3px; }
+    .header-right { display: flex; align-items: center; gap: 14px; }
+    .school-tag { color: var(--muted); font-size: 13px; }
+    .avatar { border: 0; width: 38px; height: 38px; border-radius: 50%; background: #dcebe1; color: var(--green-dark); font-weight: 800; }
+    .welcome { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 39px 0 28px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; }
+    h1 { margin: 8px 0 8px; max-width: 620px; font-size: clamp(29px, 5vw, 43px); line-height: 1.08; letter-spacing: -1.6px; }
+    .welcome p { margin: 0; color: var(--muted); font-size: 15px; }
+    .primary, .secondary, .quiet { border: 0; border-radius: 9px; padding: 12px 16px; font-weight: 750; transition: transform .16s ease, background .16s ease; }
+    .primary { color: white; background: var(--green); box-shadow: 0 5px 12px rgba(43,112,91,.16); }
+    .primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .secondary { color: var(--green-dark); background: var(--mint); }
+    .secondary:hover { background: #dbece0; }
+    .quiet { color: var(--muted); background: transparent; padding: 9px 10px; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 29px; }
+    .stat { display: flex; align-items: center; gap: 13px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .stat-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 11px; background: var(--mint); font-size: 18px; }
+    .stat:nth-child(2) .stat-icon { background: #fff1e9; }
+    .stat:nth-child(3) .stat-icon { background: #fff5d8; }
+    .stat strong { display: block; font-size: 22px; line-height: 1.1; }
+    .stat span:last-child { color: var(--muted); font-size: 12px; }
+    .board { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); overflow: hidden; }
+    .board-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 21px 23px 17px; }
+    .board-head h2 { margin: 0; font-size: 19px; letter-spacing: -.35px; }
+    .board-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .filters { display: flex; gap: 5px; padding: 0 23px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .filter { border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 12px 11px 11px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .filter.active { color: var(--green-dark); border-bottom-color: var(--green); }
+    .tools { display: flex; gap: 10px; padding: 16px 23px; }
+    .search { flex: 1; position: relative; }
+    .search span { position: absolute; left: 13px; top: 10px; color: #829089; }
+    .search input { width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--line); border-radius: 8px; outline: none; background: #fcfdfa; color: var(--ink); font-size: 13px; }
+    .search input:focus, input:focus, select:focus, textarea:focus { border-color: #77aa91; box-shadow: 0 0 0 3px rgba(70,139,104,.12); outline: 0; }
+    .select { min-width: 142px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: white; color: #53625a; font-size: 13px; }
+    .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 23px 23px; }
+    .item { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; cursor: pointer; }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(38,57,48,.09); }
+    .item-art { height: 132px; display: grid; place-items: center; position: relative; font-size: 56px; background: #e9f1ea; }
+    .item-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .item:nth-child(3n + 2) .item-art { background: #f7ede1; }
+    .item:nth-child(3n) .item-art { background: #e9edf3; }
+    .item:nth-child(4n) .item-art { background: #f6efdb; }
+    .badge { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 8px; border-radius: 5px; color: #245c49; background: rgba(255,255,255,.92); font-size: 10px; font-weight: 800; }
+    .badge.lost { color: #a64e37; }
+    .item-body { padding: 12px 13px 13px; }
+    .item-body h3 { margin: 0 0 7px; font-size: 15px; }
+    .meta { display: flex; justify-content: space-between; gap: 6px; color: var(--muted); font-size: 11px; }
+    .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .empty { grid-column: 1 / -1; padding: 40px 10px; text-align: center; color: var(--muted); }
+    .empty b { display: block; margin-bottom: 7px; color: var(--ink); font-size: 16px; }
+    .footer-note { margin: 18px 0 0; color: #89958e; text-align: center; font-size: 11px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 18px; background: rgba(21,35,29,.46); animation: fade .15s ease; }
+    .modal { width: min(460px, 100%); max-height: 92vh; overflow-y: auto; padding: 23px; border-radius: 14px; background: white; box-shadow: 0 22px 70px rgba(0,0,0,.2); animation: rise .2s ease; }
+    .modal-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 18px; }
+    .modal h2 { margin: 0; font-size: 21px; }
+    .modal-top p { color: var(--muted); font-size: 13px; margin: 5px 0 0; }
+    .close { border: 0; border-radius: 7px; width: 32px; height: 32px; background: #f1f4f0; color: var(--muted); font-size: 19px; }
+    .form { display: grid; gap: 13px; }
+    .form label { display: grid; gap: 6px; font-size: 12px; font-weight: 750; color: #40514a; }
+    .form input, .form select, .form textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px; color: var(--ink); background: white; font-size: 13px; }
+    .form textarea { min-height: 76px; resize: vertical; }
+    .form input[type="file"] { padding: 8px; }
+    .photo-preview { display: none; max-width: 100%; max-height: 180px; margin-top: 8px; border-radius: 8px; object-fit: contain; background: var(--canvas); }
+    .photo-help { color: var(--muted); font-size: 11px; font-weight: 400; }
+    .form .primary { margin-top: 3px; }
+    .modal-art { display: grid; place-items: center; height: 170px; margin-bottom: 17px; border-radius: 10px; background: var(--mint); font-size: 68px; }
+    .detail-row { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .detail-row span { color: var(--muted); }
+    .toast { position: fixed; z-index: 8; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 17px; border-radius: 8px; background: #203d32; color: white; box-shadow: var(--shadow); font-size: 13px; animation: rise .2s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 720px) {
+      .shell { padding: 0 17px 35px; }
+      header { height: 65px; }
+      .school-tag { display: none; }
+      .welcome { align-items: start; padding: 29px 0 22px; }
+      .welcome p { max-width: 290px; font-size: 13px; line-height: 1.5; }
+      .welcome .primary { padding: 10px 11px; font-size: 12px; white-space: nowrap; }
+      .summary { gap: 8px; margin-bottom: 20px; }
+      .stat { display: block; padding: 12px 11px; }
+      .stat-icon { width: 31px; height: 31px; margin-bottom: 8px; font-size: 15px; }
+      .stat strong { font-size: 19px; }
+      .stat span:last-child { font-size: 10px; }
+      .board-head { padding: 18px 15px 14px; }
+      .filters { padding: 0 10px; }
+      .tools { padding: 13px 14px; gap: 7px; }
+      .select { min-width: 104px; max-width: 115px; padding: 9px 6px; font-size: 11px; }
+      .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 13px 14px; }
+      .item-art { height: 108px; font-size: 45px; }
+      .item-body { padding: 10px; }
+      .item-body h3 { font-size: 13px; }
+      .meta { font-size: 10px; }
+    }
+    @media (max-width: 390px) {
+      .brand { font-size: 17px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .welcome { display: block; }
+      .welcome .primary { margin-top: 15px; }
+      .tools { flex-wrap: wrap; }
+      .search { flex-basis: 100%; }
+      .select { flex: 1; max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark">О</div><div>Олдлоо<small>СУРГУУЛИЙН ЭД ЗҮЙЛСИЙН БУЛАН</small></div></div>
+      <div class="header-right"><span class="school-tag">Octolearn London School-ийн сурагч, ажилтнуудад</span><button class="avatar" id="accountButton" aria-label="Нэвтрэх">А</button></div>
+    </header>
+    <main>
+      <section class="welcome">
+        <div><div class="eyebrow">Манай сургуулийн олдворын булан</div><h1>Алдсан зүйлээ эндээс олоорой.</h1><p>Хаясан, олсон эд зүйлсээ нэг дороос хараарай.</p></div>
+        <button class="primary" id="reportButton">＋ &nbsp;Зар оруулах</button>
+      </section>
+      <section class="summary" aria-label="Товч мэдээлэл">
+        <div class="stat"><span class="stat-icon">⌕</span><div><strong id="statAll">0</strong><span>Нийт зар</span></div></div>
+        <div class="stat"><span class="stat-icon">⌖</span><div><strong id="statFound">0</strong><span>Олдсон зүйл</span></div></div>
+        <div class="stat"><span class="stat-icon">↗</span><div><strong id="statReturned">0</strong><span>Эзэндээ буцсан</span></div></div>
+      </section>
+      <section class="board">
+        <div class="board-head"><div><h2>Сүүлийн зарууд</h2><p>Сургуулийн орчинд хаясан болон олдсон зүйлс</p></div></div>
+        <nav class="filters" aria-label="Зар шүүх">
+          <button class="filter active" data-filter="all">Бүгд</button><button class="filter" data-filter="lost">Хаясан</button><button class="filter" data-filter="found">Олдсон</button><button class="filter" data-filter="returned">Эзэндээ очсон</button>
+        </nav>
+        <div class="tools"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Зүйл, байршлаар хайх..." aria-label="Зар хайх"></label><select class="select" id="categorySelect" aria-label="Ангилал"><option value="all">Бүх ангилал</option><option>Хичээлийн хэрэгсэл</option><option>Хувцас, хэрэглэл</option><option>Цахилгаан хэрэгсэл</option><option>Бусад</option></select></div>
+        <div class="items" id="itemsList"></div>
+      </section>
+      <p class="footer-note">Зар оруулахдаа хувийн мэдээллээ нийтэд ил гаргахгүй байхыг анхаарна уу.</p>
+    </main>
+  </div>
+  <div id="overlay"></div>
+  <script>
+    const starterItems = [
+      { id: 1, title: "Хар өнгийн усны сав", type: "found", category: "Бусад", place: "Номын сан", date: "Өнөөдөр", icon: "🧴", description: "2-р давхрын уншлагын танхимаас олдсон. Нэрийн наалтгүй." },
+      { id: 2, title: "Цэнхэр үүргэвч", type: "lost", category: "Хувцас, хэрэглэл", place: "Спорт заал", date: "Өчигдөр", icon: "🎒", description: "Дотор нь математикийн дэвтэртэй. Эзэн нь мэдээллээр холбогдоно уу." },
+      { id: 3, title: "Түлхүүрний оосор", type: "found", category: "Бусад", place: "Үүдний хэсэг", date: "12 сарын 2", icon: "🔑", description: "Ногоон оосортой 2 түлхүүр. Жижүүр багшид хүлээлгэн өгсөн." },
+      { id: 4, title: "Цагаан чихэвчний хайрцаг", type: "lost", category: "Цахилгаан хэрэгсэл", place: "Кафетери", date: "12 сарын 1", icon: "🎧", description: "Өдрийн хоолны үеэр ширээн дээр мартсан байж магадгүй." },
+      { id: 5, title: "Шар ороолт", type: "found", category: "Хувцас, хэрэглэл", place: "А байр, 1-р давхар", date: "11 сарын 30", icon: "🧣", description: "Хувцасны өлгүүрийн дэргэд эвхээстэй байсан." },
+      { id: 6, title: "Тооцоолуур", type: "found", category: "Хичээлийн хэрэгсэл", place: "302-р анги", date: "11 сарын 29", icon: "🧮", description: "Саарал өнгийн тооцоолуур. Анги удирдсан багшид үлдээсэн." }
+    ];
+    const storageKey = "olldloo-items-v1";
+    let items = loadItems();
+    let activeFilter = "all";
+    const list = document.getElementById("itemsList");
+    const overlay = document.getElementById("overlay");
+
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        return saved ? JSON.parse(saved) : starterItems;
+      } catch (error) { return starterItems; }
+    }
+    function saveItems() {
+      try { localStorage.setItem(storageKey, JSON.stringify(items)); }
+      catch (error) { showToast("Энэ хөтөч хадгалалтыг зөвшөөрсөнгүй."); }
+    }
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase("mn");
+      const category = document.getElementById("categorySelect").value;
+      const filtered = items.filter(item => {
+        const matchesTab = activeFilter === "all" || item.type === activeFilter;
+        const matchesText = `${item.title} ${item.place} ${item.category}`.toLocaleLowerCase("mn").includes(query);
+        return matchesTab && matchesText && (category === "all" || item.category === category);
+      });
+      list.innerHTML = filtered.length ? filtered.map(item => `
+        <article class="item" tabindex="0" role="button" data-id="${item.id}" aria-label="${escapeHtml(item.title)} дэлгэрэнгүй">
+          <div class="item-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}">` : `<span>${item.icon || "📦"}</span>`}<span class="badge ${item.type === "lost" ? "lost" : ""}">${item.type === "lost" ? "ХАЯСАН" : item.type === "returned" ? "ЭЗЭНДЭЭ ОЧСОН" : "ОЛДСОН"}</span></div>
+          <div class="item-body"><h3>${escapeHtml(item.title)}</h3><div class="meta"><span>⌖ ${escapeHtml(item.place)}</span><span>${escapeHtml(item.date)}</span></div></div>
+        </article>`).join("") : `<div class="empty"><b>Тохирох зар олдсонгүй</b>Хайлтын үг эсвэл ангиллаа өөрчлөөд үзээрэй.</div>`;
+      document.getElementById("statAll").textContent = items.length;
+      document.getElementById("statFound").textContent = items.filter(item => item.type === "found").length;
+      document.getElementById("statReturned").textContent = items.filter(item => item.type === "returned").length;
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
+    }
+    function closeModal() { overlay.innerHTML = ""; }
+    function modal(content) {
+      overlay.innerHTML = `<div class="modal-backdrop" data-dismiss="true"><section class="modal" role="dialog" aria-modal="true">${content}</section></div>`;
+      overlay.querySelector(".modal").addEventListener("click", event => event.stopPropagation());
+      overlay.querySelector("[data-close]").addEventListener("click", closeModal);
+      overlay.querySelector(".modal-backdrop").addEventListener("click", event => { if (event.target.dataset.dismiss) closeModal(); });
+    }
+    function openReport() {
+      modal(`<div class="modal-top"><div><h2>Шинэ зар оруулах</h2><p>Сургуулийн хамт олонд мэдээллээ үлдээгээрэй.</p></div><button class="close" data-close aria-label="Хаах">×</button></div>
+        <form class="form" id="reportForm">
+          <label>Зарын төрөл<select name="type"><option value="lost">Би хаясан</option><option value="found">Би олсон</option></select></label>
+          <label>Эд зүйлийн нэр<input name="title" required maxlength="60" placeholder="Жишээ нь: Хар бээлий"></label>
+          <label>Ангилал<select name="category"><option>Хичээлийн хэрэгсэл</option><option>Хувцас, хэрэглэл</option><option>Цахилгаан хэрэгсэл</option><option>Бусад</option></select></label>
+          <label>Байршил<input name="place" required maxlength="50" placeholder="Жишээ нь: Номын сан"></label>
+          <label>Тайлбар<textarea name="description" maxlength="240" placeholder="Өнгө, онцлог, олсон цаг зэрэг..."></textarea></label>
+          <label>Зураг хавсаргах <span class="photo-help">Бодит зургийн файл сонгоно уу (12 MB хүртэл).</span><input id="photoInput" name="photo" type="file" accept="image/*"><img class="photo-preview" id="photoPreview" alt="Сонгосон зургийн урьдчилж харах"></label>
+          <button class="primary" type="submit">Зарыг нийтлэх</button>
+        </form>`);
+      let selectedPhoto = "";
+      const photoInput = document.getElementById("photoInput");
+      const photoPreview = document.getElementById("photoPreview");
+      photoInput.addEventListener("change", async () => {
+        const file = photoInput.files[0];
+        selectedPhoto = "";
+        photoPreview.removeAttribute("src");
+        photoPreview.style.display = "none";
+        if (!file) return;
+        try {
+          selectedPhoto = await compressPhoto(file);
+          photoPreview.src = selectedPhoto;
+          photoPreview.style.display = "block";
+        } catch (error) {
+          photoInput.value = "";
+          showToast(error.message || "Зургийг уншиж чадсангүй.");
+        }
+      });
+      document.getElementById("reportForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const title = String(form.get("title")).trim();
+        const place = String(form.get("place")).trim();
+        if (!title || !place) return;
+        items.unshift({ id: Date.now(), title, place, type: form.get("type"), category: form.get("category"), date: "Дөнгөж сая", icon: iconFor(form.get("category")), photo: selectedPhoto, description: String(form.get("description")).trim() || "Нэмэлт тайлбаргүй." });
+        saveItems(); render(); closeModal(); showToast("Таны зар нийтлэгдлээ.");
+      });
+    }
+    function iconFor(category) {
+      return { "Хичээлийн хэрэгсэл": "📚", "Хувцас, хэрэглэл": "🧥", "Цахилгаан хэрэгсэл": "🎧", "Бусад": "📦" }[category] || "📦";
+    }
+    function compressPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) return reject(new Error("Зөвхөн зургийн файл сонгоно уу."));
+        if (file.size > 12 * 1024 * 1024) return reject(new Error("Зураг 12 MB-аас бага байх ёстой."));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Зургийг уншиж чадсангүй."));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error("Энэ зургийн форматыг нээж чадсангүй."));
+          image.onload = () => {
+            try {
+              const scale = Math.min(1, 800 / Math.max(image.naturalWidth, image.naturalHeight));
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(image.naturalWidth * scale);
+              canvas.height = Math.round(image.naturalHeight * scale);
+              canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", .78));
+            } catch (error) { reject(new Error("Зургийг боловсруулахад алдаа гарлаа.")); }
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function openDetails(id) {
+      const item = items.find(entry => String(entry.id) === String(id));
+      if (!item) return;
+      const kind = item.type === "lost" ? "Хаясан" : item.type === "returned" ? "Эзэндээ очсон" : "Олдсон";
+      modal(`<div class="modal-top"><div><div class="eyebrow">${kind} зүйл</div><h2>${escapeHtml(item.title)}</h2></div><button class="close" data-close aria-label="Хаах">×</button></div>
+        <div class="modal-art">${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" style="max-width:100%;max-height:100%;object-fit:contain">` : item.icon || "📦"}</div>
+        <div class="detail-row"><span>Байршил:</span> &nbsp;${escapeHtml(item.place)}</div><div class="detail-row"><span>Ангилал:</span> &nbsp;${escapeHtml(item.category)}</div><div class="detail-row"><span>Огноо:</span> &nbsp;${escapeHtml(item.date)}</div><div class="detail-row"><span>Тайлбар:</span> &nbsp;${escapeHtml(item.description)}</div>
+        ${item.type !== "returned" ? `<button class="primary" id="claimButton" style="width:100%;margin-top:17px">${item.type === "lost" ? "Энэ зүйлийг харсан" : "Энэ миний зүйл"}</button>` : ""}`);
+      const claimButton = document.getElementById("claimButton");
+      if (claimButton) claimButton.addEventListener("click", () => { closeModal(); openLogin("Тантай холбогдохын тулд нэвтэрнэ үү."); });
+    }
+    function openLogin(message = "Сургуулийн бүртгэлээр нэвтэрнэ үү.") {
+      modal(`<div class="modal-top"><div><h2>Нэвтрэх</h2><p>${escapeHtml(message)}</p></div><button class="close" data-close aria-label="Хаах">×</button></div>
+        <form class="form" id="loginForm"><label>Сургуулийн имэйл<input name="email" type="email" required placeholder="ner@surguuli.mn"></label><label>Нууц үг<input name="password" type="password" required minlength="4" placeholder="Нууц үгээ оруулна уу"></label><button class="primary" type="submit">Нэвтрэх</button><button class="secondary" id="guestButton" type="button">Демо горимоор үргэлжлүүлэх</button></form>`);
+      document.getElementById("loginForm").addEventListener("submit", event => {
+        event.preventDefault(); const email = new FormData(event.currentTarget).get("email");
+        localStorage.setItem("olldloo-user", String(email));
+        updateAccount(); closeModal(); showToast("Тавтай морил, " + String(email).split("@")[0] + "!");
+      });
+      document.getElementById("guestButton").addEventListener("click", () => { closeModal(); showToast("Демо горимоор үргэлжилж байна."); });
+    }
+    function updateAccount() {
+      const user = localStorage.getItem("olldloo-user");
+      const button = document.getElementById("accountButton");
+      button.textContent = user ? user.charAt(0).toLocaleUpperCase("mn") : "А";
+      button.setAttribute("aria-label", user ? "Бүртгэлтэй: " + user : "Нэвтрэх");
+    }
+    let toastTimer;
+    function showToast(message) {
+      document.querySelector(".toast")?.remove();
+      const toast = document.createElement("div"); toast.className = "toast"; toast.textContent = message; document.body.append(toast);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.remove(), 2600);
+    }
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      document.querySelector(".filter.active").classList.remove("active"); button.classList.add("active"); activeFilter = button.dataset.filter; render();
+    }));
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("categorySelect").addEventListener("change", render);
+    document.getElementById("reportButton").addEventListener("click", openReport);
+    document.getElementById("accountButton").addEventListener("click", () => openLogin());
+    list.addEventListener("click", event => { const card = event.target.closest(".item"); if (card) openDetails(card.dataset.id); });
+    list.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { const card = event.target.closest(".item"); if (card) { event.preventDefault(); openDetails(card.dataset.id); } } });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    updateAccount(); render();
+  </script>
+</body>
+</html>
